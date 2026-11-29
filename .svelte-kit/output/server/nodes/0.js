@@ -5,6 +5,6 @@ let component_cache;
 export const component = async () => component_cache ??= (await import('../entries/fallbacks/layout.svelte.js')).default;
 export { universal };
 export const universal_id = "src/routes/+layout.js";
-export const imports = ["_app/immutable/nodes/0.CRGzTHLT.js","_app/immutable/chunks/COiEfhsA.js","_app/immutable/chunks/Fp4N7sTN.js"];
+export const imports = ["_app/immutable/nodes/0.CwE3DU84.js","_app/immutable/chunks/9C0vUP4u.js","_app/immutable/chunks/C_WbGvlw.js"];
 export const stylesheets = [];
 export const fonts = [];

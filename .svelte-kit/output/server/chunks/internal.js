@@ -1,4 +1,3 @@
-import { W as server_api_unavailable, X as capture_error, Y as url_search_unavailable_prerender, h as handle_error_hook_failed, i as action_response_not_serializable, n as action_default_with_named, r as action_name_reserved, s as action_throw_fail, t as action_data_not_serializable, v as load_not_plain_object, y as load_not_serializable } from "./server-errors.js";
 import { error, text } from "@sveltejs/kit";
 import { ActionFailure, HandledHttpError, HttpError, Redirect, SvelteKitError, ValidationError } from "@sveltejs/kit/internal";
 import { merge_tracing, record_span, try_get_request_store, with_request_store } from "@sveltejs/kit/internal/server";
@@ -25,7 +24,7 @@ function enable_verbose_errors() {
 * @param {Function} caller The generated helper, which is omitted from the stack along with this function
 * @returns {never}
 */
-function throw_error(code, message, caller) {
+function throw_error$1(code, message, caller) {
 	const error = /* @__PURE__ */ new Error(`${code}\n${message}\nhttps://svelte.dev/e/kit/${code}`);
 	error.name = "SvelteKit error";
 	Error.captureStackTrace?.(error, caller);
@@ -39,23 +38,7 @@ function set_assets(path) {
 }
 // node_modules/@sveltejs/kit/src/runtime/server/dev.js
 var symbol = Symbol.for("sveltekit.global_state");
-var state = globalThis[symbol] ??= {};
-/**
-* Persist a value across dev server reloads, in case a freshly-invalidated module
-* reads global state that is not set until a request is handled
-* @param {symbol} key
-* @param {any} value
-*/
-function save(key, value) {
-	state[key] = value;
-}
-/**
-* Restore a value after a dev server reload
-* @param {symbol} key
-*/
-function restore(key) {
-	return state[key];
-}
+globalThis[symbol] ??= {};
 // node_modules/@sveltejs/kit/src/runtime/utils.js
 var text_encoder = new TextEncoder();
 /**
@@ -164,7 +147,7 @@ function strip_resolution_suffix(pathname) {
 * @returns {never}
 */
 function form_field_array_conflict(_values) {
-	if (verbose) throw_error("form_field_array_conflict", `Invalid array key \`${_values.key}\``, form_field_array_conflict);
+	if (verbose) throw_error$1("form_field_array_conflict", `Invalid array key \`${_values.key}\``, form_field_array_conflict);
 	throw new Error("https://svelte.dev/e/kit/form_field_array_conflict");
 }
 /**
@@ -173,7 +156,7 @@ function form_field_array_conflict(_values) {
 * @returns {never}
 */
 function form_field_duplicate(_values) {
-	if (verbose) throw_error("form_field_duplicate", `Form cannot contain duplicated keys — \`${_values.name}\` has ${_values.count} values`, form_field_duplicate);
+	if (verbose) throw_error$1("form_field_duplicate", `Form cannot contain duplicated keys — \`${_values.name}\` has ${_values.count} values`, form_field_duplicate);
 	throw new Error("https://svelte.dev/e/kit/form_field_duplicate");
 }
 /**
@@ -182,7 +165,7 @@ function form_field_duplicate(_values) {
 * @returns {never}
 */
 function form_field_forbidden_key(_values) {
-	if (verbose) throw_error("form_field_forbidden_key", `Invalid key \`${_values.key}\`: This key is not allowed to prevent prototype pollution.`, form_field_forbidden_key);
+	if (verbose) throw_error$1("form_field_forbidden_key", `Invalid key \`${_values.key}\`: This key is not allowed to prevent prototype pollution.`, form_field_forbidden_key);
 	throw new Error("https://svelte.dev/e/kit/form_field_forbidden_key");
 }
 /**
@@ -191,8 +174,17 @@ function form_field_forbidden_key(_values) {
 * @returns {never}
 */
 function form_field_invalid_name(_values) {
-	if (verbose) throw_error("form_field_invalid_name", `Invalid field name \`${_values.name}\`: field names are written in JS object notation, so keys that would need quoting are not supported. See https://svelte.dev/docs/kit/remote-functions#form-Fields`, form_field_invalid_name);
+	if (verbose) throw_error$1("form_field_invalid_name", `Invalid field name \`${_values.name}\`: field names are written in JS object notation, so keys that would need quoting are not supported. See https://svelte.dev/docs/kit/remote-functions#form-Fields`, form_field_invalid_name);
 	throw new Error("https://svelte.dev/e/kit/form_field_invalid_name");
+}
+/**
+* Form field `%name%` has too many missing array indexes
+* @param {{ "name": string }} _values
+* @returns {never}
+*/
+function form_field_too_many_gaps(_values) {
+	if (verbose) throw_error$1("form_field_too_many_gaps", `Form field \`${_values.name}\` has too many missing array indexes`, form_field_too_many_gaps);
+	throw new Error("https://svelte.dev/e/kit/form_field_too_many_gaps");
 }
 /**
 * Form contained a field that wasn't created with `form.fields.as(...)`: `%name%`
@@ -200,7 +192,7 @@ function form_field_invalid_name(_values) {
 * @returns {never}
 */
 function form_field_unbound(_values) {
-	if (verbose) throw_error("form_field_unbound", `Form contained a field that wasn't created with \`form.fields.as(...)\`: \`${_values.name}\``, form_field_unbound);
+	if (verbose) throw_error$1("form_field_unbound", `Form contained a field that wasn't created with \`form.fields.as(...)\`: \`${_values.name}\``, form_field_unbound);
 	throw new Error("https://svelte.dev/e/kit/form_field_unbound");
 }
 /**
@@ -209,7 +201,7 @@ function form_field_unbound(_values) {
 * @returns {never}
 */
 function invalid_export(_values) {
-	if (verbose) throw_error("invalid_export", _values?.file !== void 0 ? `Invalid export \`${_values.key}\` in \`${_values.file}\` (valid exports are ${_values.exports}, or anything with a \`'_'\` prefix)` : `Invalid export \`${_values.key}\` (valid exports are ${_values.exports}, or anything with a \`'_'\` prefix)`, invalid_export);
+	if (verbose) throw_error$1("invalid_export", _values?.file !== void 0 ? `Invalid export \`${_values.key}\` in \`${_values.file}\` (valid exports are ${_values.exports}, or anything with a \`'_'\` prefix)` : `Invalid export \`${_values.key}\` (valid exports are ${_values.exports}, or anything with a \`'_'\` prefix)`, invalid_export);
 	throw new Error("https://svelte.dev/e/kit/invalid_export");
 }
 /**
@@ -218,17 +210,8 @@ function invalid_export(_values) {
 * @returns {never}
 */
 function invalid_export_location(_values) {
-	if (verbose) throw_error("invalid_export_location", _values?.file !== void 0 ? `Invalid export \`${_values.key}\` in \`${_values.file}\` (\`${_values.key}\` is a valid export in ${_values.locations})` : `Invalid export \`${_values.key}\` (\`${_values.key}\` is a valid export in ${_values.locations})`, invalid_export_location);
+	if (verbose) throw_error$1("invalid_export_location", _values?.file !== void 0 ? `Invalid export \`${_values.key}\` in \`${_values.file}\` (\`${_values.key}\` is a valid export in ${_values.locations})` : `Invalid export \`${_values.key}\` (\`${_values.key}\` is a valid export in ${_values.locations})`, invalid_export_location);
 	throw new Error("https://svelte.dev/e/kit/invalid_export_location");
-}
-/**
-* a `load` function %location% returned %type%, but must return a plain object at the top level (i.e. `return {...}`)
-* @param {{ "location": string; "type": string }} _values
-* @returns {never}
-*/
-function load_invalid_response(_values) {
-	if (verbose) throw_error("load_invalid_response", `a \`load\` function ${_values.location} returned ${_values.type}, but must return a plain object at the top level (i.e. \`return {...}\`)`, load_invalid_response);
-	throw new Error("https://svelte.dev/e/kit/load_invalid_response");
 }
 /**
 * Async param matchers are not supported
@@ -236,7 +219,7 @@ function load_invalid_response(_values) {
 * @returns {never}
 */
 function param_matcher_async(_values) {
-	if (verbose) throw_error("param_matcher_async", `Async param matchers are not supported`, param_matcher_async);
+	if (verbose) throw_error$1("param_matcher_async", `Async param matchers are not supported`, param_matcher_async);
 	throw new Error("https://svelte.dev/e/kit/param_matcher_async");
 }
 /**
@@ -245,7 +228,7 @@ function param_matcher_async(_values) {
 * @returns {never}
 */
 function param_matcher_result_invalid(_values) {
-	if (verbose) throw_error("param_matcher_result_invalid", `Param matcher must return a string, number, boolean, or bigint`, param_matcher_result_invalid);
+	if (verbose) throw_error$1("param_matcher_result_invalid", `Param matcher must return a string, number, boolean, or bigint`, param_matcher_result_invalid);
 	throw new Error("https://svelte.dev/e/kit/param_matcher_result_invalid");
 }
 /**
@@ -254,7 +237,7 @@ function param_matcher_result_invalid(_values) {
 * @returns {never}
 */
 function remote_argument_unsupported(_values) {
-	if (verbose) throw_error("remote_argument_unsupported", `${_values.type} are not valid remote function arguments`, remote_argument_unsupported);
+	if (verbose) throw_error$1("remote_argument_unsupported", `${_values.type} are not valid remote function arguments`, remote_argument_unsupported);
 	throw new Error("https://svelte.dev/e/kit/remote_argument_unsupported");
 }
 /**
@@ -263,7 +246,7 @@ function remote_argument_unsupported(_values) {
 * @returns {never}
 */
 function resolve_params_missing(_values) {
-	if (verbose) throw_error("resolve_params_missing", `Missing params for dynamic route ID \`${_values.id}\``, resolve_params_missing);
+	if (verbose) throw_error$1("resolve_params_missing", `Missing params for dynamic route ID \`${_values.id}\``, resolve_params_missing);
 	throw new Error("https://svelte.dev/e/kit/resolve_params_missing");
 }
 /**
@@ -272,7 +255,7 @@ function resolve_params_missing(_values) {
 * @returns {never}
 */
 function resolve_url_input(_values) {
-	if (verbose) throw_error("resolve_url_input", `Cannot use \`resolve(...)\` with an absolute or protocol-relative URL (got "${_values.id}")`, resolve_url_input);
+	if (verbose) throw_error$1("resolve_url_input", `Cannot use \`resolve(...)\` with an absolute or protocol-relative URL (got "${_values.id}")`, resolve_url_input);
 	throw new Error("https://svelte.dev/e/kit/resolve_url_input");
 }
 /**
@@ -281,7 +264,7 @@ function resolve_url_input(_values) {
 * @returns {never}
 */
 function route_param_missing(_values) {
-	if (verbose) throw_error("route_param_missing", `Missing parameter \`${_values.name}\` in route \`${_values.id}\``, route_param_missing);
+	if (verbose) throw_error$1("route_param_missing", `Missing parameter \`${_values.name}\` in route \`${_values.id}\``, route_param_missing);
 	throw new Error("https://svelte.dev/e/kit/route_param_missing");
 }
 /**
@@ -290,7 +273,7 @@ function route_param_missing(_values) {
 * @returns {never}
 */
 function route_param_slash(_values) {
-	if (verbose) throw_error("route_param_slash", `Parameter \`${_values.name}\` in route \`${_values.id}\` cannot start or end with a slash — this would cause an invalid route like \`foo/bar\``, route_param_slash);
+	if (verbose) throw_error$1("route_param_slash", `Parameter \`${_values.name}\` in route \`${_values.id}\` cannot start or end with a slash — this would cause an invalid route like \`foo/bar\``, route_param_slash);
 	throw new Error("https://svelte.dev/e/kit/route_param_slash");
 }
 /**
@@ -299,7 +282,7 @@ function route_param_slash(_values) {
 * @returns {never}
 */
 function route_param_value_invalid(_values) {
-	if (verbose) throw_error("route_param_value_invalid", `Parameter \`${_values.name}\` in route \`${_values.id}\` must be a string, number, boolean, or bigint`, route_param_value_invalid);
+	if (verbose) throw_error$1("route_param_value_invalid", `Parameter \`${_values.name}\` in route \`${_values.id}\` must be a string, number, boolean, or bigint`, route_param_value_invalid);
 	throw new Error("https://svelte.dev/e/kit/route_param_value_invalid");
 }
 /**
@@ -308,7 +291,7 @@ function route_param_value_invalid(_values) {
 * @returns {never}
 */
 function url_hash_unavailable(_values) {
-	if (verbose) throw_error("url_hash_unavailable", `Cannot access \`event.url.hash\`. Consider using \`page.url.hash\` inside a component instead`, url_hash_unavailable);
+	if (verbose) throw_error$1("url_hash_unavailable", `Cannot access \`event.url.hash\`. Consider using \`page.url.hash\` inside a component instead`, url_hash_unavailable);
 	throw new Error("https://svelte.dev/e/kit/url_hash_unavailable");
 }
 // node_modules/@sveltejs/kit/src/utils/routing.js
@@ -472,6 +455,418 @@ function find_route(path, routes, matchers) {
 	}
 	return null;
 }
+// node_modules/@sveltejs/kit/src/messages/internal/server.js
+/**
+* @typedef {{ cause?: unknown; stackless?: boolean }} ServerThrowOptions
+*/
+/**
+* Throws the full diagnostic. Unlike shared errors, server-only errors keep their full text in production
+* @param {string} code
+* @param {string} message
+* @param {ServerThrowOptions | undefined} options
+* @param {Function} caller The generated helper, which is omitted from the stack along with this function
+* @returns {never}
+*/
+function throw_error(code, message, options, caller) {
+	const error = new Error(`${code}\n${message}\nhttps://svelte.dev/e/kit/${code}`, options?.cause === void 0 ? void 0 : { cause: options.cause });
+	error.name = "SvelteKit error";
+	if (options?.stackless) error.stack = "";
+	else Error.captureStackTrace?.(error, caller);
+	throw error;
+}
+/**
+* Returns the error thrown by `fn`, for the few places that pass an error on (for example to
+* `handleError` or a later `console.error`) rather than throwing it. Its stack starts inside `fn`
+* @param {() => never} fn A function that calls a generated `server-errors` helper
+* @returns {Error}
+*/
+function capture_error(fn) {
+	try {
+		fn();
+	} catch (error) {
+		return error;
+	}
+}
+// node_modules/@sveltejs/kit/src/messages/server-errors.js
+/** @import { ServerThrowOptions } from './internal/server.js' */
+/**
+* Data returned from action inside `%id%` is not serializable: %message%
+* @param {{ "id": string; "message": string; "path"?: string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function action_data_not_serializable(_values, options) {
+	throw_error("action_data_not_serializable", _values?.path !== void 0 ? `Data returned from action inside \`${_values.id}\` is not serializable: ${_values.message} (\`${_values.path}\`)` : `Data returned from action inside \`${_values.id}\` is not serializable: ${_values.message}`, options, action_data_not_serializable);
+}
+/**
+* When using named actions, the default action cannot be used. See the docs for more info: https://svelte.dev/docs/kit/form-actions#Named-actions
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function action_default_with_named(_values, options) {
+	throw_error("action_default_with_named", `When using named actions, the default action cannot be used. See the docs for more info: https://svelte.dev/docs/kit/form-actions#Named-actions`, options, action_default_with_named);
+}
+/**
+* Cannot use reserved action name `default`
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function action_name_reserved(_values, options) {
+	throw_error("action_name_reserved", `Cannot use reserved action name \`default\``, options, action_name_reserved);
+}
+/**
+* Data returned from action inside `%id%` is not serializable. Form actions need to return plain objects or `fail()`. E.g. `return { success: true }` or `return fail(400, { message: "invalid" });`
+* @param {{ "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function action_response_not_serializable(_values, options) {
+	throw_error("action_response_not_serializable", `Data returned from action inside \`${_values.id}\` is not serializable. Form actions need to return plain objects or \`fail()\`. E.g. \`return { success: true }\` or \`return fail(400, { message: "invalid" });\``, options, action_response_not_serializable);
+}
+/**
+* Cannot `throw fail()`. Use `return fail()`
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function action_throw_fail(_values, options) {
+	throw_error("action_throw_fail", `Cannot \`throw fail()\`. Use \`return fail()\``, options, action_throw_fail);
+}
+/**
+* `%adapter%` does not specify `getClientAddress`. Please raise an issue
+* @param {{ "adapter": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function client_address_unsupported(_values, options) {
+	throw_error("client_address_unsupported", `\`${_values.adapter}\` does not specify \`getClientAddress\`. Please raise an issue`, options, client_address_unsupported);
+}
+/**
+* Cannot serialize cookies until after the route is determined
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function cookies_serialize_before_route(_values, options) {
+	throw_error("cookies_serialize_before_route", `Cannot serialize cookies until after the route is determined`, options, cookies_serialize_before_route);
+}
+/**
+* Cannot use `cookies.set(...)` after the response has been generated
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function cookies_set_after_response(_values, options) {
+	throw_error("cookies_set_after_response", `Cannot use \`cookies.set(...)\` after the response has been generated`, options, cookies_set_after_response);
+}
+/**
+* `content-security-policy-report-only` must be specified with either the `report-to` or `report-uri` directives, or both
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function csp_report_only_missing_report(_values, options) {
+	throw_error("csp_report_only_missing_report", `\`content-security-policy-report-only\` must be specified with either the \`report-to\` or \`report-uri\` directives, or both`, options, csp_report_only_missing_report);
+}
+/**
+* Invalid response from route `%path%`: handler should return a `Response` object
+* @param {{ "path": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function endpoint_invalid_response(_values, options) {
+	throw_error("endpoint_invalid_response", `Invalid response from route \`${_values.path}\`: handler should return a \`Response\` object`, options, endpoint_invalid_response);
+}
+/**
+* The `handleError` hook failed
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function handle_error_hook_failed(_values, options) {
+	throw_error("handle_error_hook_failed", `The \`handleError\` hook failed`, options, handle_error_hook_failed);
+}
+/**
+* `%name%` header is already set
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function header_already_set(_values, options) {
+	throw_error("header_already_set", `\`${_values.name}\` header is already set`, options, header_already_set);
+}
+/**
+* CORS error: %reason% `Access-Control-Allow-Origin` header is present on the requested resource
+* @param {{ "reason": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function load_fetch_cors(_values, options) {
+	throw_error("load_fetch_cors", `CORS error: ${_values.reason} \`Access-Control-Allow-Origin\` header is present on the requested resource`, options, load_fetch_cors);
+}
+/**
+* Data returned from `load` while rendering `%id%` is not a plain object
+* @param {{ "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function load_not_plain_object(_values, options) {
+	throw_error("load_not_plain_object", `Data returned from \`load\` while rendering \`${_values.id}\` is not a plain object`, options, load_not_plain_object);
+}
+/**
+* Data returned from `load` while rendering `%id%` is not serializable: %message% (`%path%`). If you need to serialize/deserialize custom types, use transport hooks: https://svelte.dev/docs/kit/hooks#transport.
+* @param {{ "id": string; "message": string; "path": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function load_not_serializable(_values, options) {
+	throw_error("load_not_serializable", `Data returned from \`load\` while rendering \`${_values.id}\` is not serializable: ${_values.message} (\`${_values.path}\`). If you need to serialize/deserialize custom types, use transport hooks: https://svelte.dev/docs/kit/hooks#transport.`, options, load_not_serializable);
+}
+/**
+* Failed to serialize promise while rendering `%id%`
+* @param {{ "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function load_promise_not_serializable(_values, options) {
+	throw_error("load_promise_not_serializable", `Failed to serialize promise while rendering \`${_values.id}\``, options, load_promise_not_serializable);
+}
+/**
+* Failed to get response header `%name%` — it must be included by the `filterSerializedResponseHeaders` option: https://svelte.dev/docs/kit/hooks#handle (at `%id%`)
+* @param {{ "name": string; "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function load_response_header_not_serialized(_values, options) {
+	throw_error("load_response_header_not_serialized", `Failed to get response header \`${_values.name}\` — it must be included by the \`filterSerializedResponseHeaders\` option: https://svelte.dev/docs/kit/hooks#handle (at \`${_values.id}\`)`, options, load_response_header_not_serialized);
+}
+/**
+* Cannot prerender pages with actions
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function prerender_actions(_values, options) {
+	throw_error("prerender_actions", `Cannot prerender pages with actions`, options, prerender_actions);
+}
+/**
+* Cannot prerender a `+server` file with %methods% or fallback handlers (`%id%`)
+* @param {{ "methods": string; "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function prerender_endpoint_methods(_values, options) {
+	throw_error("prerender_endpoint_methods", `Cannot prerender a \`+server\` file with ${_values.methods} or fallback handlers (\`${_values.id}\`)`, options, prerender_endpoint_methods);
+}
+/**
+* `%id%` is not prerenderable
+* @param {{ "id": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function prerender_endpoint_not_prerenderable(_values, options) {
+	throw_error("prerender_endpoint_not_prerenderable", `\`${_values.id}\` is not prerenderable`, options, prerender_endpoint_not_prerenderable);
+}
+/**
+* Cannot use prerendering if `config.csp.mode === 'nonce'`
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function prerender_nonce(_values, options) {
+	throw_error("prerender_nonce", `Cannot use prerendering if \`config.csp.mode === 'nonce'\``, options, prerender_nonce);
+}
+/**
+* Cannot use prerendering if page template contains `%tag%`
+* @param {{ "tag": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function prerender_template_nonce(_values, options) {
+	throw_error("prerender_template_nonce", `Cannot use prerendering if page template contains \`${_values.tag}\``, options, prerender_template_nonce);
+}
+/**
+* Cannot call a command (`%name%`) from a `%method%` handler
+* @param {{ "name": string; "method": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_command_method(_values, options) {
+	throw_error("remote_command_method", `Cannot call a command (\`${_values.name}\`) from a \`${_values.method}\` handler`, options, remote_command_method);
+}
+/**
+* Cannot call a command (`%name%`) inside a query or prerender function
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_command_readonly(_values, options) {
+	throw_error("remote_command_readonly", `Cannot call a command (\`${_values.name}\`) inside a query or prerender function`, options, remote_command_readonly);
+}
+/**
+* Cannot call a command (`%name%`) during server-side rendering
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_command_render(_values, options) {
+	throw_error("remote_command_render", `Cannot call a command (\`${_values.name}\`) during server-side rendering`, options, remote_command_render);
+}
+/**
+* Cannot %operation% cookies in `query` or `prerender` functions
+* @param {{ "operation": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_cookie_forbidden(_values, options) {
+	throw_error("remote_cookie_forbidden", `Cannot ${_values.operation} cookies in \`query\` or \`prerender\` functions`, options, remote_cookie_forbidden);
+}
+/**
+* Cookies %operation% in remote functions must have an absolute path
+* @param {{ "operation": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_cookie_path_relative(_values, options) {
+	throw_error("remote_cookie_path_relative", `Cookies ${_values.operation} in remote functions must have an absolute path`, options, remote_cookie_path_relative);
+}
+/**
+* `setHeaders` is not allowed in remote functions
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_headers_forbidden(_values, options) {
+	throw_error("remote_headers_forbidden", `\`setHeaders\` is not allowed in remote functions`, options, remote_headers_forbidden);
+}
+/**
+* Invalid validator passed to remote function. Expected `'unchecked'` or a Standard Schema (https://standardschema.dev)
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_invalid_validator(_values, options) {
+	throw_error("remote_invalid_validator", `Invalid validator passed to remote function. Expected \`'unchecked'\` or a Standard Schema (https://standardschema.dev)`, options, remote_invalid_validator);
+}
+/**
+* `query.live` `%name%` did not yield a value
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_query_live_no_value(_values, options) {
+	throw_error("remote_query_live_no_value", `\`query.live\` \`${_values.name}\` did not yield a value`, options, remote_query_live_no_value);
+}
+/**
+* `query.live` `%name%` must return an `Iterator`, `Iterable`, `AsyncIterator` or `AsyncIterable`
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_query_live_not_iterable(_values, options) {
+	throw_error("remote_query_live_not_iterable", `\`query.live\` \`${_values.name}\` must return an \`Iterator\`, \`Iterable\`, \`AsyncIterator\` or \`AsyncIterable\``, options, remote_query_live_not_iterable);
+}
+/**
+* Cannot call `%type%` `%name%` while prerendering, as prerendered pages need static data. Use `prerender` from `$app/server` instead
+* @param {{ "type": string; "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_query_prerender(_values, options) {
+	throw_error("remote_query_prerender", `Cannot call \`${_values.type}\` \`${_values.name}\` while prerendering, as prerendered pages need static data. Use \`prerender\` from \`$app/server\` instead`, options, remote_query_prerender);
+}
+/**
+* Cannot access `event.%property%` in a query. Pass the value as an argument to the query instead
+* @param {{ "property": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_request_property(_values, options) {
+	throw_error("remote_request_property", `Cannot access \`event.${_values.property}\` in a query. Pass the value as an argument to the query instead`, options, remote_request_property);
+}
+/**
+* `requested(%name%, %limit%)` cannot be used with synchronous iteration because the query validator is async. Use `for await ... of` instead
+* @param {{ "name": string; "limit": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_requested_async_validator(_values, options) {
+	throw_error("remote_requested_async_validator", `\`requested(${_values.name}, ${_values.limit})\` cannot be used with synchronous iteration because the query validator is async. Use \`for await ... of\` instead`, options, remote_requested_async_validator);
+}
+/**
+* `requested(...)` can only be called in the context of a command/form remote function
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_requested_context(_values, options) {
+	throw_error("remote_requested_context", `\`requested(...)\` can only be called in the context of a command/form remote function`, options, remote_requested_context);
+}
+/**
+* Limit must be a non-negative integer or `Infinity`
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_requested_invalid_limit(_values, options) {
+	throw_error("remote_requested_invalid_limit", `Limit must be a non-negative integer or \`Infinity\``, options, remote_requested_invalid_limit);
+}
+/**
+* `requested(...)` expects a query function created with `query(...)`, `query.batch(...)`, or `query.live(...)`
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_requested_invalid_query(_values, options) {
+	throw_error("remote_requested_invalid_query", `\`requested(...)\` expects a query function created with \`query(...)\`, \`query.batch(...)\`, or \`query.live(...)\``, options, remote_requested_invalid_query);
+}
+/**
+* `%method%()` is invalid for %type% queries. Use `%replacement%()` instead.
+* @param {{ "method": string; "type": string; "replacement": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function remote_requested_wrong_method(_values, options) {
+	throw_error("remote_requested_wrong_method", `\`${_values.method}()\` is invalid for ${_values.type} queries. Use \`${_values.replacement}()\` instead.`, options, remote_requested_wrong_method);
+}
+/**
+* Cannot call `%name%` on the server
+* @param {{ "name": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function server_api_unavailable(_values, options) {
+	throw_error("server_api_unavailable", `Cannot call \`${_values.name}\` on the server`, options, server_api_unavailable);
+}
+/**
+* Cannot use `setHeaders(...)` after the response has been generated
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function set_headers_after_response(_values, options) {
+	throw_error("set_headers_after_response", `Cannot use \`setHeaders(...)\` after the response has been generated`, options, set_headers_after_response);
+}
+/**
+* Use `event.cookies.set(name, value, options)` instead of `event.setHeaders` to set cookies
+* @param {void} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function set_headers_cookie(_values, options) {
+	throw_error("set_headers_cookie", `Use \`event.cookies.set(name, value, options)\` instead of \`event.setHeaders\` to set cookies`, options, set_headers_cookie);
+}
+/**
+* Cannot access `url.%property%` on a page with prerendering enabled
+* @param {{ "property": string }} _values
+* @param {ServerThrowOptions} [options]
+* @returns {never}
+*/
+function url_search_unavailable_prerender(_values, options) {
+	throw_error("url_search_unavailable_prerender", `Cannot access \`url.${_values.property}\` on a page with prerendering enabled`, options, url_search_unavailable_prerender);
+}
 // node_modules/@sveltejs/kit/src/utils/url.js
 /**
 * Matches a URI scheme. See https://www.rfc-editor.org/rfc/rfc3986#section-3.1
@@ -602,21 +997,6 @@ function allow_nodejs_console_log(url) {
 	url[Symbol.for("nodejs.util.inspect.custom")] = (_depth, opts, inspect) => {
 		return inspect(new URL(url), opts);
 	};
-}
-// node_modules/@sveltejs/kit/src/messages/shared-warnings.js
-/**
-* `$app/environment` is deprecated, use `$app/env` instead
-* @param {void} _values
-*/
-function app_environment_deprecated(_values) {
-	console.warn("https://svelte.dev/e/kit/app_environment_deprecated");
-}
-/**
-* `%route%`: Calling `depends('%dependency%')` will throw an error in Firefox because `%scheme%` is a special URI scheme
-* @param {{ "route": string; "dependency": string; "scheme": string }} _values
-*/
-function depends_special_scheme(_values) {
-	console.warn("https://svelte.dev/e/kit/depends_special_scheme");
 }
 // node_modules/@sveltejs/kit/src/runtime/app/paths/server.js
 /** @type {typeof import('./client.js').resolve} */
@@ -758,9 +1138,39 @@ function convert_formdata(form_id, data) {
 	}
 	return result;
 }
+/**
+* Browsers don't submit unchecked checkboxes, unselected radio buttons or disabled controls, so
+* indexed fields like `items[3].done` can leave gaps in arrays. To prevent a small request from
+* creating huge arrays — whose cost is paid by anything that iterates over them, like a schema
+* validator — the total number of gaps across all arrays in a submission is limited
+*/
+var MAX_GAPS = 1e3;
+/**
+* Throws if arrays in form data converted from `FormData` have too many gaps
+* @param {Record<string, any>} data
+*/
+function check_gaps(data) {
+	let gaps = 0;
+	/** @type {Array<[value: unknown, name: string]>} */
+	const stack = [[data, ""]];
+	while (stack.length > 0) {
+		const [value, name] = stack.pop();
+		if (Array.isArray(value)) {
+			const keys = Object.keys(value);
+			gaps += value.length - keys.length;
+			if (gaps > MAX_GAPS) form_field_too_many_gaps({ name });
+			for (const key of keys) stack.push([value[key], `${name}[${key}]`]);
+		} else if (value !== null && typeof value === "object") {
+			if (Object.getPrototypeOf(value) !== Object.prototype) continue;
+			for (const [key, entry] of Object.entries(value)) stack.push([entry, name === "" ? key : `${name}.${key}`]);
+		}
+	}
+}
 var BINARY_FORM_CONTENT_TYPE = "application/x-sveltekit-formdata";
 var BINARY_FORM_VERSION = 0;
 var HEADER_BYTES = 7;
+/** Smaller reads from the request body are combined until they reach this size */
+var MIN_CHUNK_SIZE = 16384;
 /**
 * @param {Request} request
 * @param {string} form_id
@@ -769,8 +1179,10 @@ var HEADER_BYTES = 7;
 async function deserialize_binary_form(request, form_id) {
 	if (request.headers.get("content-type") !== "application/x-sveltekit-formdata") {
 		const form_data = await request.formData();
+		const data = convert_formdata(form_id, form_data);
+		check_gaps(data);
 		return {
-			data: convert_formdata(form_id, form_data),
+			data,
 			meta: {},
 			form_data
 		};
@@ -780,6 +1192,33 @@ async function deserialize_binary_form(request, form_id) {
 	/** @type {Array<Promise<Uint8Array<ArrayBuffer> | undefined>>} */
 	const chunks = [];
 	/**
+	* Reads the next chunk, combining small reads so that the number of stored
+	* chunks is bounded by the body size rather than by how the body was split up
+	* @returns {Promise<Uint8Array<ArrayBuffer> | undefined>}
+	*/
+	async function read_chunk() {
+		const first = await reader.read();
+		if (first.done) return void 0;
+		if (first.value.byteLength >= MIN_CHUNK_SIZE) return first.value;
+		/** @type {Uint8Array<ArrayBuffer>[]} */
+		const parts = [first.value];
+		let size = first.value.byteLength;
+		while (size < MIN_CHUNK_SIZE) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			parts.push(value);
+			size += value.byteLength;
+		}
+		if (parts.length === 1) return parts[0];
+		const chunk = new Uint8Array(size);
+		let cursor = 0;
+		for (const part of parts) {
+			chunk.set(part, cursor);
+			cursor += part.byteLength;
+		}
+		return chunk;
+	}
+	/**
 	* @param {number} index
 	* @returns {Promise<Uint8Array<ArrayBuffer> | undefined>}
 	*/
@@ -788,7 +1227,7 @@ async function deserialize_binary_form(request, form_id) {
 		let i = chunks.length;
 		while (i <= index) {
 			const previous = chunks[i - 1] ?? Promise.resolve(void 0);
-			chunks[i] = previous.then(() => reader.read()).then((chunk) => chunk.value);
+			chunks[i] = previous.then(read_chunk);
 			i++;
 		}
 		return chunks[index];
@@ -838,6 +1277,8 @@ async function deserialize_binary_form(request, form_id) {
 	}
 	/** @type {Array<{ offset: number, size: number }>} */
 	const file_spans = [];
+	/** @type {unknown[][]} */
+	const arrays = [];
 	const [data, meta] = devalue.parse(text_decoder.decode(data_buffer), { File: ([name, type, size, last_modified, index]) => {
 		if (typeof name !== "string" || typeof type !== "string" || !Number.isSafeInteger(size) || size < 0 || !Number.isSafeInteger(last_modified) || !Number.isSafeInteger(index) || index < 0 || file_offsets === void 0) throw deserialize_error("invalid file metadata");
 		let offset = file_offsets[index];
@@ -851,7 +1292,21 @@ async function deserialize_binary_form(request, form_id) {
 		return new Proxy(new LazyFile(name, type, size, last_modified, get_chunk, offset), { getPrototypeOf() {
 			return File.prototype;
 		} });
+	} }, { operations: {
+		createArray: (length) => {
+			const array = devalue.defaultParseOperations.createArray(length);
+			arrays.push(array);
+			return array;
+		},
+		createSparseArray: (length) => {
+			const array = devalue.defaultParseOperations.createSparseArray(length);
+			arrays.push(array);
+			return array;
+		}
 	} });
+	let gaps = 0;
+	for (const array of arrays) gaps += array.length - Object.keys(array).length;
+	if (gaps > MAX_GAPS) throw deserialize_error("too many missing array indexes");
 	file_spans.sort((a, b) => a.offset - b.offset || a.size - b.size);
 	for (let i = 1; i < file_spans.length; i++) {
 		const previous = file_spans[i - 1];
@@ -963,13 +1418,17 @@ var LazyFile = class LazyFile {
 		return text_decoder.decode(await this.arrayBuffer());
 	}
 };
-var path_regex = /^[a-zA-Z_$]\w*(\.[a-zA-Z_$]\w*|\[\d+\])*$/;
+var path_regex = /^[a-zA-Z_$]\w*(\.[a-zA-Z_$]\w*|\[(?:0|[1-9]\d*)\])*$/;
+/** The largest valid array index */
+var MAX_ARRAY_INDEX = 2 ** 32 - 2;
 /**
 * @param {string} path
 */
 function split_path(path) {
 	if (!path_regex.test(path)) form_field_invalid_name({ name: path });
-	return path.split(/\.|\[|\]/).filter(Boolean);
+	const keys = path.split(/\.|\[|\]/).filter(Boolean);
+	if (keys.some((key) => /^\d/.test(key) && Number(key) > MAX_ARRAY_INDEX)) form_field_invalid_name({ name: path });
+	return keys;
 }
 /**
 * Check if a property key is dangerous and could lead to prototype pollution
@@ -1028,12 +1487,17 @@ function normalize_issue(issue, server = false) {
 	}
 	return normalized;
 }
+/** @type {WeakMap<InternalRemoteFormIssue[], Record<string, InternalRemoteFormIssue[]>>} */
+var flattened_issues = /* @__PURE__ */ new WeakMap();
 /**
 * @param {InternalRemoteFormIssue[]} issues
 */
 function flatten_issues(issues) {
+	const cached = flattened_issues.get(issues);
+	if (cached) return cached;
 	/** @type {Record<string, InternalRemoteFormIssue[]>} */
 	const result = Object.create(null);
+	flattened_issues.set(issues, result);
 	for (const issue of issues) {
 		(result.$ ??= []).push(issue);
 		let name = "";
@@ -1289,7 +1753,7 @@ function negotiate(accept, types) {
 		return a.i - b.i;
 	});
 	let accepted;
-	let min_priority = Infinity;
+	let min_priority = 1e400;
 	for (const mimetype of types) {
 		const [type, subtype] = mimetype.split("/");
 		const priority = parts.findIndex((part) => (part.type === type || part.type === "*") && (part.subtype === subtype || part.subtype === "*"));
@@ -1357,18 +1821,6 @@ function init_transport(transport) {
 }
 // node_modules/@sveltejs/kit/src/runtime/shared.js
 /**
-* @param {string} route_id
-* @param {string} dep
-*/
-function validate_depends(route_id, dep) {
-	const match = /^(moz-icon|view-source|jar):/.exec(dep);
-	if (match) depends_special_scheme({
-		route: route_id,
-		dependency: dep,
-		scheme: match[1]
-	});
-}
-/**
 * Same-origin urls are keyed by path, so prerendered pages can be served from any origin
 * @param {URL} url
 * @param {{ origin: string }} page
@@ -1378,16 +1830,6 @@ function fetch_cache_url(url, page) {
 }
 var INVALIDATED_PARAM = "x-sveltekit-invalidated";
 var TRAILING_SLASH_PARAM = "x-sveltekit-trailing-slash";
-/**
-* @param {any} data
-* @param {string} [location_description]
-*/
-function validate_load_response(data, location_description) {
-	if (data != null && Object.getPrototypeOf(data) !== Object.prototype) load_invalid_response({
-		location: String(location_description),
-		type: typeof data !== "object" ? `a ${typeof data}` : data instanceof Response ? "a Response object" : Array.isArray(data) ? "an array" : "a non-plain object"
-	});
-}
 var object_proto_names = /* @__PURE__ */ Object.getOwnPropertyNames(Object.prototype).sort().join("\0");
 /**
 * @param {unknown} thing
@@ -1595,81 +2037,11 @@ function get_status(error) {
 }
 // node_modules/@sveltejs/kit/src/messages/server-warnings.js
 /**
-* `cache-control` header contains empty directives. (While parsing `%value%`.)
-* @param {{ "value": string }} _values
-*/
-function cache_control_empty_directive(_values) {
-	console.warn("https://svelte.dev/e/kit/cache_control_empty_directive");
-}
-/**
-* Invalid `cache-control` directive `%directive%`. Did you mean one of: %directives%? (While parsing `%value%`.)
-* @param {{ "directive": string; "directives": string; "value": string }} _values
-*/
-function cache_control_invalid_directive(_values) {
-	console.warn("https://svelte.dev/e/kit/cache_control_invalid_directive");
-}
-/**
-* Invalid `content-type` value `%type%`. (While parsing `%value%`.)
-* @param {{ "type": string; "value": string }} _values
-*/
-function content_type_invalid(_values) {
-	console.warn("https://svelte.dev/e/kit/content_type_invalid");
-}
-/**
-* `%name%` cookie does not exist for `%pathname%`, but was previously set at %paths%. Did you mean to set its `path` to `'/'` instead?
-* @param {{ "name": string; "pathname": string; "paths": string }} _values
-*/
-function cookie_path_mismatch(_values) {
-	console.warn("https://svelte.dev/e/kit/cookie_path_mismatch");
-}
-/**
-* The form action returned a value, but it isn't available in `page.form`, because SSR is off. To handle the returned value in CSR, enhance your form with `use:enhance`. See https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-use:enhance
-* @param {void} _values
-*/
-function form_action_data_without_ssr(_values) {
-	console.warn("https://svelte.dev/e/kit/form_action_data_without_ssr");
-}
-/**
-* The form action returned an error, but `+error.svelte` wasn't rendered because SSR is off. To get the error page with CSR, enhance your form with `use:enhance`. See https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-use:enhance
-* @param {void} _values
-*/
-function form_action_error_without_ssr(_values) {
-	console.warn("https://svelte.dev/e/kit/form_action_error_without_ssr");
-}
-/**
 * To use an async `handleError` hook to handle errors that occur during rendering, you must enable `compilerOptions.experimental.async` in the SvelteKit plugin of your Vite config. The returned error has been replaced with a generic object
 * @param {void} _values
 */
 function handle_error_async_without_async_svelte(_values) {
 	console.warn("https://svelte.dev/e/kit/handle_error_async_without_async_svelte");
-}
-/**
-* `%id%`: %usage% in a promise handler after `load(...)` has returned will not cause the function to re-run when %change%
-* @param {{ "id": string; "usage": string; "change": string }} _values
-*/
-function load_tracking_after_return(_values) {
-	console.warn("https://svelte.dev/e/kit/load_tracking_after_return");
-}
-/**
-* Avoid calling `fetch` eagerly during server-side rendering — put your `fetch` calls inside `onMount` or a `load` function instead
-* @param {void} _values
-*/
-function ssr_fetch_eager(_values) {
-	console.warn("https://svelte.dev/e/kit/ssr_fetch_eager");
-}
-/**
-* Returning promises from server `load` functions will only work if `csr === true`
-* @param {void} _values
-*/
-function streaming_without_csr(_values) {
-	console.warn("https://svelte.dev/e/kit/streaming_without_csr");
-}
-/**
-* Removing comments in `transformPageChunk` can break Svelte's hydration
-* @param {void} _values
-*/
-function transform_page_chunk_comments(_values) {
-	console.warn("https://svelte.dev/e/kit/transform_page_chunk_comments");
 }
 // node_modules/@sveltejs/kit/src/runtime/server/errors.js
 /**
@@ -1870,7 +2242,7 @@ function is_prerendering(state) {
 * @param {Response} response
 */
 function with_version_header(response) {
-	response.headers.set("x-sveltekit-version", "1795791988496");
+	response.headers.set("x-sveltekit-version", "1795988852952");
 	return response;
 }
 /**
@@ -1919,15 +2291,6 @@ function get_node_type(node_id) {
 	const filename = (node_id?.split("/"))?.at(-1);
 	if (!filename) return "unknown";
 	return filename.split(".").slice(0, -1).join(".");
-}
-/**
-* Counts HTML comments that are not SSI directives (which start with `<!--#`).
-* Used to detect when `transformPageChunk` removes comments that Svelte needs for hydration.
-* @param {string} str
-* @returns {number}
-*/
-function count_non_ssi_comments(str) {
-	return (str.match(/<!--(?!#)/g) ?? []).length;
 }
 // node_modules/@sveltejs/kit/src/runtime/server/page/actions.js
 /** @import { RequestEvent, Actions } from '@sveltejs/kit' */
@@ -2278,7 +2641,7 @@ async function get_remote_function(id, manifest) {
 	}
 	const remotes = manifest.remotes;
 	if (!Object.hasOwn(remotes, hash)) return;
-	const module = await remotes[hash]();
+	const module = await with_request_store(null, () => remotes[hash]());
 	if (!Object.hasOwn(module.default, name)) return;
 	return {
 		fn: module.default[name],
@@ -2471,12 +2834,15 @@ async function collect_remote_data(data, event, state) {
 	return data;
 }
 /**
-* @param {string[] | undefined} refreshes
+* @param {unknown} refreshes
 */
 function create_requested_map(refreshes) {
 	/** @type {Map<string, Set<string>>} */
 	const requested = /* @__PURE__ */ new Map();
-	for (const key of refreshes ?? []) {
+	if (refreshes === void 0) return requested;
+	if (!Array.isArray(refreshes)) throw new SvelteKitError(400, "Bad Request", "Invalid refreshes");
+	for (const key of refreshes) {
+		if (typeof key !== "string" || !key.includes("/")) throw new SvelteKitError(400, "Bad Request", "Invalid refreshes");
 		const parts = split_remote_key(key);
 		const existing = requested.get(parts.id);
 		if (existing) existing.add(parts.payload);
@@ -2574,8 +2940,15 @@ var relative = cwd ? (file) => path.relative(cwd, file) : (file) => file;
 */
 var fix_stack_trace = (error) => {
 	if (!error.stack || !fs) return;
+	let header;
+	try {
+		header = Error.prototype.toString.call(error);
+	} catch {
+		return;
+	}
+	if (!error.stack.startsWith(header + "\n")) return;
 	let end = 0;
-	set_error_stack(error, error.stack.split("\n").map((line, i) => {
+	const frames = error.stack.slice(header.length + 1).split("\n").map((line, i) => {
 		const match = line.match(/^ {4}at.+(file:\/\/\/.*):(\d+):(\d+)(\)?)$/);
 		if (!match) {
 			if (!line.includes("node:internal/")) end = i + 1;
@@ -2591,7 +2964,8 @@ var fix_stack_trace = (error) => {
 		}
 		if (traced) return `${line.replace(match[1], relative(file))} [${traced.file}]`;
 		return line;
-	}).slice(0, end).join("\n"));
+	}).slice(0, end);
+	set_error_stack(error, [header, ...frames].join("\n"));
 };
 /**
 * Override the implementation of fix_stack_trace (for using during dev)
@@ -2610,6 +2984,10 @@ function get_source_map(file) {
 	try {
 		let source;
 		let directory = path.dirname(file);
+		if (!is_file(file)) {
+			source_maps.set(file, null);
+			return null;
+		}
 		const code = fs.readFileSync(file, "utf8");
 		const url = Array.from(code.matchAll(/\/\/[#@]\s*sourceMappingURL=(\S+)/g)).at(-1)?.[1];
 		if (url?.startsWith("data:")) {
@@ -2619,7 +2997,7 @@ function get_source_map(file) {
 			source = metadata.endsWith(";base64") ? Buffer.from(data, "base64").toString() : decodeURIComponent(data);
 		} else {
 			const map_file = url ? path.resolve(path.dirname(file), decodeURIComponent(url)) : `${file}.map`;
-			if (fs.existsSync(map_file)) {
+			if (is_file(map_file)) {
 				directory = path.dirname(map_file);
 				source = fs.readFileSync(map_file, "utf8");
 			}
@@ -2635,6 +3013,13 @@ function get_source_map(file) {
 	} catch {}
 	source_maps.set(file, null);
 	return null;
+}
+/**
+* @param {string} file
+* @returns {boolean}
+*/
+function is_file(file) {
+	return fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
 }
 /**
 *
@@ -2750,6 +3135,6 @@ async function format_response(status, request, manifest) {
 	} else log += `${request.method} ${requested}`;
 	return log;
 }
-export { create_remote_key as $, BODY_DEPENDENT_METHODS as A, relative_pathname as At, cache_control_invalid_directive as B, strip_resolution_suffix as Bt, has_prerendered_path as C, resolve as Ct, serialize_uses as D, disable_search as Dt, redirect_response as E, decode_pathname as Et, REROUTED_URL_HEADER as F, add_data_suffix as Ft, load_tracking_after_return as G, save as Gt, cookie_path_mismatch as H, stream_text as Ht, SVELTE_KIT_ASSETS as I, add_resolution_suffix as It, transform_page_chunk_comments as J, set_assets as Jt, ssr_fetch_eager as K, app_dir as Kt, default_handle_error as L, has_data_suffix as Lt, IN_WEBCONTAINER as M, find_route as Mt, MUTATIVE_METHODS as N, invalid_export as Nt, throw_devalue_error as O, make_trackable as Ot, PAGE_METHODS as P, invalid_export_location as Pt, TRAILING_SLASH_PARAM as Q, set_prerendering as Qt, handle_error_and_jsonify as R, has_resolution_suffix as Rt, get_node_type as S, once as St, method_not_allowed as T, SCHEME as Tt, form_action_data_without_ssr as U, text_encoder as Ut, content_type_invalid as V, base64_encode as Vt, form_action_error_without_ssr as W, restore as Wt, normalize_error as X, prerendering as Xt, get_status as Y, enable_verbose_errors as Yt, INVALIDATED_PARAM as Z, set_building as Zt, handle_action_request as _, normalize_issue as _t, set_hooks as a, encoders as at, uneval_action_response as b, disallow_on_server as bt, fix_stack_trace as c, parse as ct, get_remote_action as d, is_form_content_type as dt, fetch_cache_url as et, get_remote_id as f, negotiate as ft, handle_action_json_request as g, group_formdata as gt, action_json_redirect as h, flatten_issues as ht, read_implementation as i, validate_load_response as it, ENDPOINT_METHODS as j, resolve$1 as jt, with_version_header as k, normalize_path as kt, set_fix_stack_trace as l, stringify as lt, handle_remote_form_post as m, deep_set as mt, hooks as n, stringify_remote_arg as nt, set_manifest as o, has_custom_transporters as ot, handle_remote_call as p, create_field_proxy as pt, streaming_without_csr as q, assets as qt, manifest as r, validate_depends as rt, set_read_implementation as s, init_transport as st, format_response as t, parse_remote_arg as tt, collect_remote_data as u, uneval as ut, is_action_json_request as v, parse_form_key as vt, is_prerendering as w, app_environment_deprecated as wt, count_non_ssi_comments as x, noop as xt, is_action_request as y, split_path as yt, cache_control_empty_directive as z, strip_data_suffix as zt };
+export { negotiate as $, invalid_export_location as $t, IN_WEBCONTAINER as A, prerender_template_nonce as At, TRAILING_SLASH_PARAM as B, remote_query_prerender as Bt, method_not_allowed as C, load_fetch_cors as Ct, with_version_header as D, prerender_endpoint_methods as Dt, throw_devalue_error as E, prerender_actions as Et, default_handle_error as F, remote_cookie_path_relative as Ft, encoders as G, remote_requested_invalid_query as Gt, fetch_cache_url as H, remote_requested_async_validator as Ht, handle_error_and_jsonify as I, remote_headers_forbidden as It, parse as J, set_headers_after_response as Jt, has_custom_transporters as K, remote_requested_wrong_method as Kt, get_status as L, remote_invalid_validator as Lt, PAGE_METHODS as M, remote_command_readonly as Mt, REROUTED_URL_HEADER as N, remote_command_render as Nt, BODY_DEPENDENT_METHODS as O, prerender_endpoint_not_prerenderable as Ot, SVELTE_KIT_ASSETS as P, remote_cookie_forbidden as Pt, matches_content_type as Q, invalid_export as Qt, normalize_error as R, remote_query_live_no_value as Rt, is_prerendering as S, header_already_set as St, serialize_uses as T, load_response_header_not_serialized as Tt, parse_remote_arg as U, remote_requested_context as Ut, create_remote_key as V, remote_request_property as Vt, stringify_remote_arg as W, remote_requested_invalid_limit as Wt, uneval as X, capture_error as Xt, stringify as Y, set_headers_cookie as Yt, is_form_content_type as Z, find_route as Zt, is_action_json_request as _, client_address_unsupported as _t, set_hooks as a, strip_resolution_suffix as an, parse_form_key as at, get_node_type as b, csp_report_only_missing_report as bt, set_fix_stack_trace as c, text_encoder as cn, noop as ct, get_remote_id as d, set_assets as dn, decode_pathname as dt, add_data_suffix as en, create_field_proxy as et, handle_remote_call as f, enable_verbose_errors as fn, disable_search as ft, handle_action_request as g, resolve$1 as gt, handle_action_json_request as h, set_prerendering as hn, relative_pathname as ht, read_implementation as i, strip_data_suffix as in, normalize_issue as it, MUTATIVE_METHODS as j, remote_command_method as jt, ENDPOINT_METHODS as k, prerender_nonce as kt, collect_remote_data as l, app_dir as ln, once as lt, action_json_redirect as m, set_building as mn, normalize_path as mt, hooks as n, has_data_suffix as nn, flatten_issues as nt, set_manifest as o, base64_encode as on, split_path as ot, handle_remote_form_post as p, prerendering as pn, make_trackable as pt, init_transport as q, server_api_unavailable as qt, manifest as r, has_resolution_suffix as rn, group_formdata as rt, set_read_implementation as s, stream_text as sn, disallow_on_server as st, format_response as t, add_resolution_suffix as tn, deep_set as tt, get_remote_action as u, assets as un, resolve as ut, is_action_request as v, cookies_serialize_before_route as vt, redirect_response as w, load_promise_not_serializable as wt, has_prerendered_path as x, endpoint_invalid_response as xt, uneval_action_response as y, cookies_set_after_response as yt, INVALIDATED_PARAM as z, remote_query_live_not_iterable as zt };
 
 //# sourceMappingURL=internal.js.map

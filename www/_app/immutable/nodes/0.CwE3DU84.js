@@ -1,0 +1,2 @@
+import{n as e}from"../chunks/9C0vUP4u.js";import{K as t,L as n,M as r,R as i}from"../chunks/C_WbGvlw.js";var a=e({prerender:()=>!0,trailingSlash:()=>o}),o=`always`;function s(e,a){var o=i(),s=t(o);r(s,()=>a.children),n(e,o)}export{s as component,a as universal};
+//# sourceMappingURL=0.CwE3DU84.js.map

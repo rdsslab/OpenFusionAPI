@@ -657,7 +657,7 @@ function decodeJwtPayload(token) {
 function getJwtExpiresInMinutes(token) {
 	try {
 		const payload = decodeJwtPayload(token);
-		if (!payload.exp) return Infinity;
+		if (!payload.exp) return 1e400;
 		const nowSeconds = Date.now() / 1e3;
 		return (payload.exp - nowSeconds) / 60;
 	} catch {
@@ -748,8 +748,7 @@ function hasPermission(userCtrl, environment, resource, action) {
 * @returns {boolean}
 */
 function currentUserHasPermission(user, environment, resource, action) {
-	const ctrl = user?.ctrl;
-	return hasPermission(ctrl, environment, resource, action);
+	return hasPermission(user?.ctrl, environment, resource, action);
 }
 /**
 * Returns the default environment (configurable in the future).
@@ -1657,8 +1656,8 @@ function sha256(s) {
 		return S(x, 17) ^ S(x, 19) ^ R(x, 10);
 	}
 	function core_sha256(m, l) {
-		var K = new Array(1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298);
-		var HASH = new Array(1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225);
+		var K = new Array(0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 961987163, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 310598401, 607225278, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0xfc19dc6, 604807628, 770255983, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x6ca6351, 338241895, 666307205, 773529912, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2);
+		var HASH = new Array(0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 528734635, 0x5be0cd19);
 		var W = new Array(64), a, b, c, d, e, f, g, h;
 		var T1, T2;
 		m[l >> 5] |= 128 << 24 - l % 32;
@@ -7068,10 +7067,7 @@ function MenuSide($$renderer, $$props) {
 				if (sidebarState !== "icons-only" && item.internal_isopen && item.items && item.items.length > 0) {
 					$$renderer.push(`<!--[0--><ul class="svelte-154qom8"><!--[-->`);
 					const each_array = ensure_array_like(item.items);
-					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-						let subitem = each_array[$$index];
-						snp_menu_item($$renderer, subitem);
-					}
+					for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) snp_menu_item($$renderer, each_array[$$index]);
 					$$renderer.push(`<!--]--></ul>`);
 				} else $$renderer.push("<!--[-1-->");
 				$$renderer.push(`<!--]--></li>`);
@@ -7085,10 +7081,7 @@ function MenuSide($$renderer, $$props) {
 			if (section.items && section.items.length > 0) {
 				$$renderer.push(`<!--[0--><ul class="menu-list svelte-154qom8"><!--[-->`);
 				const each_array_1 = ensure_array_like(section.items);
-				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
-					let menu_item = each_array_1[$$index_1];
-					snp_menu_item($$renderer, menu_item);
-				}
+				for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) snp_menu_item($$renderer, each_array_1[$$index_1]);
 				$$renderer.push(`<!--]--></ul>`);
 			} else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]-->`);
@@ -7107,10 +7100,7 @@ function MenuSide($$renderer, $$props) {
 		} else $$renderer.push(`<!--[-1--><i class="fas fa-cube svelte-154qom8"></i>`);
 		$$renderer.push(`<!--]--></div> <span class="logo-text svelte-154qom8">${escape_html(logoText)}</span></a></div> <!--[-->`);
 		const each_array_2 = ensure_array_like(menu);
-		for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
-			let section = each_array_2[$$index_2];
-			snp_section($$renderer, section);
-		}
+		for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) snp_section($$renderer, each_array_2[$$index_2]);
 		$$renderer.push(`<!--]--></aside>`);
 		bind_props($$props, {
 			logoText,

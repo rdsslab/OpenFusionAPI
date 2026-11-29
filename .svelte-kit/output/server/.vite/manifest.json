@@ -14,14 +14,7 @@
   },
   "_internal.js": {
     "file": "chunks/internal.js",
-    "name": "internal",
-    "imports": [
-      "_server-errors.js"
-    ]
-  },
-  "_server-errors.js": {
-    "file": "chunks/server-errors.js",
-    "name": "server-errors"
+    "name": "internal"
   },
   "_server.js": {
     "file": "chunks/server.js",
@@ -53,7 +46,6 @@
     "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
     "isEntry": true,
     "imports": [
-      "_server-errors.js",
       "_internal.js"
     ]
   },
@@ -64,8 +56,7 @@
     "isEntry": true,
     "imports": [
       "_server.js",
-      "_index-server.js",
-      "_server-errors.js"
+      "_index-server.js"
     ]
   },
   "node_modules/@sveltejs/kit/src/runtime/components/layout.svelte": {
@@ -96,7 +87,6 @@
     "isDynamicEntry": true,
     "imports": [
       "_internal.js",
-      "_server-errors.js",
       ".svelte-kit/generated/build/env/config.js",
       "_server.js"
     ]
