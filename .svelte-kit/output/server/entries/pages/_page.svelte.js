@@ -360,12 +360,12 @@ function _page($$renderer, $$props) {
 								desc: "Official SDK for language/reasoning/multimodal models"
 							},
 							{
-								name: "askAIWithTools",
-								desc: "Agent calls an AI with structured tool definitions"
+								name: "askIAWithProviderMCP",
+								desc: "AI chat with provider config and MCP tools"
 							},
 							{
-								name: "askIAWithMCP",
-								desc: "Agent consumes an endpoint via MCP protocol"
+								name: "enhancedAskAgent",
+								desc: "Opt-in decomposition, guided profiles and tool fallback"
 							},
 							{
 								name: "listMcpTools",

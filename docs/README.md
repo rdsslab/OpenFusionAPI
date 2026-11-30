@@ -82,7 +82,7 @@ Typical use cases:
 - External API base URLs
 - WSDL URLs for SOAP services
 - Email transporter config for `nodemailer`
-- AI model defaults for `askIAWithMCP`
+- AI model defaults for `askIAWithProviderMCP`
 - Telegram bot tokens
 
 Reference a variable inside endpoint code by its name, e.g. `$_VAR_DB_CONN`.

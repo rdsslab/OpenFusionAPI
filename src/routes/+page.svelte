@@ -413,10 +413,13 @@
 								items: [
 									{ name: 'OpenAI', desc: 'Official SDK for language/reasoning/multimodal models' },
 									{
-										name: 'askAIWithTools',
-										desc: 'Agent calls an AI with structured tool definitions'
+										name: 'askIAWithProviderMCP',
+										desc: 'AI chat with provider config and MCP tools'
 									},
-									{ name: 'askIAWithMCP', desc: 'Agent consumes an endpoint via MCP protocol' },
+									{
+										name: 'enhancedAskAgent',
+										desc: 'Opt-in decomposition, guided profiles and tool fallback'
+									},
 									{ name: 'listMcpTools', desc: 'List available MCP tools' }
 								]
 							},
@@ -783,10 +786,13 @@
 										desc: 'SDK oficial para modelos de lenguaje, razonamiento y multimodales'
 									},
 									{
-										name: 'askAIWithTools',
-										desc: 'Un agente llama a una IA con herramientas estructuradas'
+										name: 'askIAWithProviderMCP',
+										desc: 'Chat de IA con configuración de proveedor y herramientas MCP'
 									},
-									{ name: 'askIAWithMCP', desc: 'Un agente consume un endpoint vía protocolo MCP' },
+									{
+										name: 'enhancedAskAgent',
+										desc: 'Descomposición, perfiles guiados y fallback de herramientas (opt-in)'
+									},
 									{ name: 'listMcpTools', desc: 'Listar las herramientas MCP disponibles' }
 								]
 							},
@@ -966,14 +972,18 @@
 					class:active={lang === 'en'}
 					aria-pressed={lang === 'en'}
 					onclick={() => (lang = 'en')}
-					type="button">EN</button
+					type="button"
 				>
+					EN
+				</button>
 				<button
 					class:active={lang === 'es'}
 					aria-pressed={lang === 'es'}
 					onclick={() => (lang = 'es')}
-					type="button">ES</button
+					type="button"
 				>
+					ES
+				</button>
 			</div>
 			<a class="btn btn-ghost btn-enter" href={resolve(appUrl)}>{t.nav.app}</a>
 			<a class="btn btn-primary" href={githubUrl} target="_blank" rel="noopener noreferrer">
@@ -1032,8 +1042,10 @@
 								stroke-width="2"
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg
+								aria-hidden="true"
 							>
+								<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+							</svg>
 						</a>
 					</div>
 				</div>
@@ -1252,8 +1264,10 @@
 							stroke="currentColor"
 							stroke-width="2"
 							stroke-linecap="round"
-							stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg
+							stroke-linejoin="round"
 						>
+							<path d="M15 18l-6-6 6-6" />
+						</svg>
 					</button>
 					<button
 						class="carousel-btn carousel-next"
@@ -1268,8 +1282,10 @@
 							stroke="currentColor"
 							stroke-width="2"
 							stroke-linecap="round"
-							stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg
+							stroke-linejoin="round"
 						>
+							<path d="M9 18l6-6-6-6" />
+						</svg>
 					</button>
 
 					<div class="carousel-indicators" aria-label="Slide indicators">
@@ -1323,8 +1339,10 @@
 								stroke="currentColor"
 								stroke-width="2"
 								stroke-linecap="round"
-								stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12" /></svg
+								stroke-linejoin="round"
 							>
+								<path d="M18 6L6 18M6 6l12 12" />
+							</svg>
 						</button>
 						<button
 							class="lightbox-nav lightbox-prev"
@@ -1342,8 +1360,10 @@
 								stroke="currentColor"
 								stroke-width="2"
 								stroke-linecap="round"
-								stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg
+								stroke-linejoin="round"
 							>
+								<path d="M15 18l-6-6 6-6" />
+							</svg>
 						</button>
 						<figure class="lightbox-figure">
 							<img
@@ -1368,8 +1388,10 @@
 								stroke="currentColor"
 								stroke-width="2"
 								stroke-linecap="round"
-								stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg
+								stroke-linejoin="round"
 							>
+								<path d="M9 18l6-6-6-6" />
+							</svg>
 						</button>
 					</div>
 				{/if}
@@ -1432,12 +1454,17 @@
 			<h2>{t.cta.title}</h2>
 			<p>{t.cta.text}</p>
 			<div class="cta-buttons">
-				<a class="btn btn-primary btn-lg" href={githubUrl} target="_blank" rel="noopener noreferrer"
-					>{t.cta.github}</a
+				<a
+					class="btn btn-primary btn-lg"
+					href={githubUrl}
+					target="_blank"
+					rel="noopener noreferrer"
 				>
-				<a class="btn btn-ghost btn-lg" href={libUrl} target="_blank" rel="noopener noreferrer"
-					>{t.cta.docs}</a
-				>
+					{t.cta.github}
+				</a>
+				<a class="btn btn-ghost btn-lg" href={libUrl} target="_blank" rel="noopener noreferrer">
+					{t.cta.docs}
+				</a>
 				<a class="btn btn-ghost btn-lg btn-enter" href={resolve(appUrl)}>{t.cta.console}</a>
 			</div>
 		</section>
@@ -1452,9 +1479,9 @@
 			<p>{t.footer.tagline}</p>
 			<p class="footer-open">
 				{t.footer.open} ·
-				<a href="https://www.openfusionapi.com" target="_blank" rel="noopener noreferrer"
-					>openfusionapi.com</a
-				>
+				<a href="https://www.openfusionapi.com" target="_blank" rel="noopener noreferrer">
+					openfusionapi.com
+				</a>
 			</p>
 		</div>
 		<div class="footer-links">
