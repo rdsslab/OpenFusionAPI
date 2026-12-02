@@ -133,9 +133,13 @@ dist
 #
 
 *.sqlite3
+*.sqlite
 
 # test artifacts and local test workspace
 test/
+
+# private test workspace: DB local de pruebas (ollama-bot), nunca versionar
+private_test/
 
 # playwright CLI session artifacts
 .playwright-cli/
